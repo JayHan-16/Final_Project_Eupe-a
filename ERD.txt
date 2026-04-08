@@ -1,0 +1,62 @@
+erDiagram
+
+    USER {
+        int user_id PK
+        string name
+        string email
+        string phone
+        string role
+    }
+
+    ITEM {
+        int item_id PK
+        string item_name
+        string description
+        string category
+        date date_reported
+        string status
+        int location_id FK
+        int reported_by FK
+    }
+
+    LOCATION {
+        int location_id PK
+        string location_name
+        string description
+    }
+
+    REPORT {
+        int report_id PK
+        int item_id FK
+        int user_id FK
+        string report_type
+        date report_date
+        string details
+    }
+
+    CLAIM {
+        int claim_id PK
+        int item_id FK
+        int claimed_by FK
+        date claim_date
+        string status
+    }
+
+    ADMIN_ACTION {
+        int action_id PK
+        int admin_id FK
+        int item_id FK
+        string action_type
+        date action_date
+    }
+
+    USER ||--o{ REPORT : submits
+    USER ||--o{ ITEM : reports
+    USER ||--o{ CLAIM : makes
+    USER ||--o{ ADMIN_ACTION : performs
+
+    ITEM ||--o{ REPORT : has
+    ITEM ||--o{ CLAIM : receives
+    ITEM ||--o{ ADMIN_ACTION : logged_in
+
+    LOCATION ||--o{ ITEM : contains
